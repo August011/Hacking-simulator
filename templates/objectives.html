@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="reveal"><h2>Dependency Map</h2><p class="subtitle">This graph shows which missions feed the next ones.</p></section>
+<section class="card reveal dep-grid">
+{% for node in dependency_graph %}
+<div class="dep-row {% if node.id in completed %}done{% endif %}">
+    <div><strong>{{ node.id }}</strong> - {{ node.title }}</div>
+    <div class="meta">Type: {{ mission_type_label(missions[node.id].mission_type) }}</div>
+    <div class="meta">Depends on: {{ node.depends_on|join(', ') if node.depends_on else 'none' }}</div>
+    <div class="meta">Reused clues: {{ node.reuse|join(', ') if node.reuse else 'none' }}</div>
+</div>
+{% endfor %}
+</section>
+{% endblock %}

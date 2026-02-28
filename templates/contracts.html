@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card reveal">
+    <h2>Daily Contract Board</h2>
+    <p class="subtitle"><strong>{{ contract.title }}</strong></p>
+    <p class="meta">{{ contract.objective }}</p>
+    <p class="meta">Progress: {{ progress }}/{{ contract.target }}</p>
+    <p class="meta">Base reward: ${{ contract.reward }}</p>
+    {% if claimed %}
+    <p class="success-text">Already claimed today.</p>
+    {% elif can_claim %}
+    <form method="post" action="{{ url_for('claim_contract') }}"><button class="btn primary" type="submit">Claim Reward</button></form>
+    {% else %}
+    <p class="error">Contract not completed yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

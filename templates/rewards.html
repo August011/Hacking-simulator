@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wallet reveal card">
+    <h2>Wallet & Club Stats</h2>
+    <p class="cash">Balance: $<span data-stat="money">{{ user.money }}</span></p>
+    <p class="subtitle">Total earned: ${{ user.total_earned }} | Total spent: ${{ user.total_spent }}</p>
+    <p class="subtitle">Reputation: <span data-stat="reputation">{{ user.reputation }}</span> | Rank: <span data-stat="rank">{{ rank }}</span></p>
+    <p class="subtitle">Level: <span data-stat="level">{{ level }}</span> | XP: {{ xp }}/{{ xp_needed }}</p>
+    <p class="subtitle">Missions done: <span data-stat="completed">{{ completed|length }}</span>/{{ missions|length }}</p>
+    <div class="progress-track"><div class="progress-fill" data-progress-fill style="width: {{ completion }}%"></div></div>
+</section>
+<section class="card reveal">
+    <h2>Top 5 Snapshot</h2>
+{% for row in top5 %}
+    <p class="meta">{{ loop.index }}. {{ row['nickname'] }} (@{{ row['username'] }}) | Rep {{ row['reputation'] }} | ${{ row['money'] }}</p>
+{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card reveal">
+    <h2>{{ mission.title }}</h2>
+    <p class="subtitle">{{ mission.briefing }}</p>
+    <p class="meta">Type: {{ mission_type_label(mission.mission_type) }}</p>
+    <p class="meta">Difficulty {{ mission.difficulty }} | Base reward ${{ mission.reward }} | Your payout ${{ projected_reward }} | XP {{ projected_xp }}</p>
+    <p class="meta">Techniques: {{ mission.techniques|join(' | ') }}</p>
+    {% if mission.depends_on %}<p class="meta">Depends on: {{ mission.depends_on|join(', ') }}</p>{% endif %}
+    {% if mission.reuse %}<p class="meta">Reuses: {{ mission.reuse|join(', ') }}</p>{% endif %}
+
+    {% if gate.missing_dependencies %}<p class="error">Missing dependencies: {{ gate.missing_dependencies|join(', ') }}</p>{% endif %}
+    {% if gate.missing_tools %}<p class="error">Missing tools: {{ gate.missing_tools|join(', ') }}</p>{% endif %}
+    {% if gate.missing_crew %}<p class="error">Missing crew: {{ gate.missing_crew|join(', ') }}</p>{% endif %}
+
+    {% for clue in mission.clues %}{% if clue.type == "comment" %}<!-- {{ clue.content }} -->{% endif %}{% endfor %}
+    <div class="hint-block">{% for clue in mission.clues %}{% if clue.type == "hint" %}<p class="hint-line">Hint: {{ clue.content }}</p>{% endif %}{% if clue.type == "decode" %}<p class="hint-line">Encoded clue: {{ clue.content }}</p>{% endif %}{% endfor %}</div>
+
+    {% if intel_bought %}<div class="intel-box">Intel unlocked: {{ mission.intel }}</div>
+    {% else %}<form method="post" action="{{ url_for('buy_intel', mission_id=mission_id) }}"><button class="btn ghost" type="submit">Buy Intel (${{ mission.intel_cost }})</button></form>{% endif %}
+
+    {% if solved %}
+    <p class="success-text">Mission already completed.</p>
+    {% elif gate.can_attempt %}
+    <form method="post" class="answer-form">
+        <label for="answer">Submit mission key</label>
+        <input id="answer" type="text" name="answer" autocomplete="off" placeholder="Enter mission key">
+        <button class="btn primary" type="submit">Validate</button>
+    </form>
+    {% else %}
+    <p class="meta">Acquire required dependencies/tools/crew to continue.</p>
+    {% endif %}
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+</section>
+{% endblock %}

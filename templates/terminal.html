@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card reveal">
+    <h2>Training Terminal (Simulated)</h2>
+    <p class="subtitle">Autocomplete + history + animated output/progress are enabled. No real commands are executed.</p>
+    <p class="meta">Try: help, linux-help, nmap-help, b64d Y2hlY2twb2ludC1vbmU=, cat training_notes.md</p>
+    <p class="meta">Unlocked tool commands: nmap, curl, nc, httpx, subfinder, katana, sqlmap, ffuf, jwt-tool, hydra-sim, hashcat-sim, masscan-lite, enum4linux-ng</p>
+</section>
+<section class="terminal-wrap reveal" data-terminal-cmds="{{ terminal_commands|join(',') }}">
+    <div id="terminal-output" class="terminal-output">
+        <div class="line">ops@club:~$ help</div>
+        <div class="line">Commands: help, ls, pwd, whoami, missions, tools, crew, clear, linux-help, nmap-help, b64d &lt;text&gt;</div>
+    </div>
+    <div id="terminal-suggest" class="terminal-suggest"></div>
+    <form id="terminal-form" class="terminal-form">
+        <span class="prompt">ops@club:~$</span>
+        <input id="terminal-input" type="text" autocomplete="off" placeholder="type a command">
+        <button type="submit" class="btn primary">Run</button>
+    </form>
+</section>
+{% endblock %}

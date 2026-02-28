@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="reveal"><h2>Mission Board</h2><p class="subtitle">Pick a mission type first, then choose your operation.</p></section>
+<section class="card reveal">
+    <div class="hero-actions">
+        <a class="btn {% if selected_type == 'all' %}primary{% else %}ghost{% endif %}" href="{{ url_for('missions', type='all') }}">All Types</a>
+        {% for mtype in mission_types %}
+        <a class="btn {% if selected_type == mtype %}primary{% else %}ghost{% endif %}" href="{{ url_for('missions', type=mtype) }}">{{ mission_type_label(mtype) }}</a>
+        {% endfor %}
+    </div>
+</section>
+<section class="card-grid reveal">
+{% for mission_id in visible_mission_order %}
+{% set m = missions[mission_id] %}
+{% set g = gates[mission_id] %}
+<article class="card {% if mission_id in completed %}done{% endif %}">
+    <div class="mission-head"><h3>{{ m.title }}</h3><span class="pill">D{{ m.difficulty }}</span></div>
+    <p class="meta">Type: {{ mission_type_label(m.mission_type) }}</p>
+    <p>{{ m.objective }}</p>
+    <p class="meta">Base: ${{ m.reward }} | Projected: ${{ (m.reward * multiplier)|int }} | Intel: ${{ m.intel_cost }}</p>
+    {% if not g.unlocked %}<p class="error">Locked by dependencies.</p>{% endif %}
+    {% if g.missing_dependencies %}<p class="meta">Need: {{ g.missing_dependencies|join(', ') }}</p>{% endif %}
+    {% if g.missing_tools %}<p class="meta">Missing tools: {{ g.missing_tools|join(', ') }}</p>{% endif %}
+    {% if g.missing_crew %}<p class="meta">Missing crew: {{ g.missing_crew|join(', ') }}</p>{% endif %}
+    {% if mission_id in completed %}<p class="success-text">Completed</p>{% endif %}
+    <a href="{{ url_for('mission', mission_id=mission_id) }}" class="btn primary">Open Mission</a>
+</article>
+{% endfor %}
+</section>
+{% endblock %}

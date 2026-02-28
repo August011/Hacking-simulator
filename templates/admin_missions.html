@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="reveal">
+    <h2>Admin Mission Editor</h2>
+    <p class="subtitle">Create hard missions, update existing missions, and tune requirements.</p>
+</section>
+
+<section class="card reveal">
+    <form method="post" class="answer-form">
+        <label>Mission ID (e.g. custom-bank-ops)</label>
+        <input type="text" name="mission_id" required>
+
+        <label>Mission Type</label>
+        <input type="text" name="mission_type" placeholder="website_hack/personal_device_hack/server_hack/company_big_hack" required>
+
+        <label>Title</label>
+        <input type="text" name="title" required>
+
+        <label>Objective</label>
+        <input type="text" name="objective" required>
+
+        <label>Briefing</label>
+        <input type="text" name="briefing" required>
+
+        <label>Difficulty</label>
+        <input type="text" name="difficulty" required>
+
+        <label>Reward</label>
+        <input type="text" name="reward" required>
+
+        <label>Intel Cost</label>
+        <input type="text" name="intel_cost" required>
+
+        <label>Intel</label>
+        <input type="text" name="intel" required>
+
+        <label>One Hint Clue</label>
+        <input type="text" name="clue_hint" required>
+
+        <label>Answer Key</label>
+        <input type="text" name="answer" required>
+
+        <label>Techniques (comma-separated)</label>
+        <input type="text" name="techniques" placeholder="Recon,Scanning,Exploit Sim">
+
+        <label>Required Tools (comma-separated tool ids)</label>
+        <input type="text" name="required_tools" placeholder="nmap,httpx,sqlmap">
+
+        <label>Required Crew (comma-separated crew ids)</label>
+        <input type="text" name="required_crew" placeholder="ghost-daemon,payload-smith">
+
+        <label>Depends On (comma-separated mission ids)</label>
+        <input type="text" name="depends_on" placeholder="m10-legacy-fusion-op,m11-corp-perimeter-collapse">
+
+        <label>Reuse Notes (comma-separated)</label>
+        <input type="text" name="reuse" placeholder="m6 output,m9 token chain">
+
+        <button class="btn primary" type="submit">Create/Update Mission</button>
+    </form>
+</section>
+
+<section class="card reveal">
+    <h3>Custom Missions</h3>
+    {% for row in custom_rows %}
+    <p class="meta">{{ row['mission_id'] }} | Updated: {{ row['updated_at'] }} | By User ID: {{ row['updated_by'] }}</p>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Underground Ops Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+    <div class="bg-layer"></div>
+    <header class="topbar">
+        <a href="{{ url_for('home') if authed else url_for('login') }}" class="brand">Underground Ops Club</a>
+        <nav>
+            {% if authed %}
+            <a href="{{ url_for('home') }}">Command Center</a>
+            <a href="{{ url_for('missions') }}">Missions</a>
+            <a href="{{ url_for('side_missions') }}">Side Missions</a>
+            <a href="{{ url_for('tournaments') }}">Tournaments</a>
+            <a href="{{ url_for('contracts') }}">Contracts</a>
+            <a href="{{ url_for('market') }}">Market</a>
+            <a href="{{ url_for('crew') }}">Crew</a>
+            <a href="{{ url_for('terminal') }}">Terminal</a>
+            <a href="{{ url_for('objectives') }}">Dependency Map</a>
+            <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+            <a href="{{ url_for('rewards') }}">Wallet</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            {% if is_admin %}
+            <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+            {% endif %}
+            {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+        {% if authed %}
+        <div class="status-row">
+            <div class="status-chip">{{ current_nickname }} (@{{ current_username }})</div>
+            <div class="status-chip">$<span data-stat="money">{{ money }}</span></div>
+            <div class="status-chip">Rep <span data-stat="reputation">{{ reputation }}</span></div>
+            <div class="status-chip">LVL <span data-stat="level">{{ level }}</span></div>
+            <div class="status-chip"><span data-stat="rank">{{ gang_rank }}</span></div>
+            <form method="post" action="{{ url_for('logout') }}"><button class="btn ghost small" type="submit">Logout</button></form>
+        </div>
+        {% endif %}
+    </header>
+
+    <main class="app-shell">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <section class="flash-wrap reveal">
+                {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </section>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

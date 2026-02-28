@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="reveal">
+    <h2>Side Missions</h2>
+    <p class="subtitle">Optional skill-based missions for bonus money and XP.</p>
+</section>
+
+<section class="card-grid reveal">
+{% for side_id, side in side_missions.items() %}
+{% set g = side_gates[side_id] %}
+<article class="card {% if side_id in side_completed %}done{% endif %}">
+    <div class="mission-head"><h3>{{ side.title }}</h3><span class="pill">Bonus</span></div>
+    <p class="meta">Type: {{ mission_type_label(side.mission_type) }}</p>
+    <p>{{ side.objective }}</p>
+    <p class="meta">Reward: ${{ side.reward }} | XP: {{ side.xp }}</p>
+    {% if g.missing_tools %}<p class="meta">Missing tools: {{ g.missing_tools|join(', ') }}</p>{% endif %}
+    {% if g.missing_crew %}<p class="meta">Missing crew: {{ g.missing_crew|join(', ') }}</p>{% endif %}
+
+    {% if side_id in side_completed %}
+    <p class="success-text">Completed</p>
+    {% elif g.can_attempt %}
+    <form method="post" action="{{ url_for('complete_side_mission', side_id=side_id) }}">
+        <button class="btn primary" type="submit">Complete Side Mission</button>
+    </form>
+    {% else %}
+    <p class="error">Locked by missing requirements.</p>
+    {% endif %}
+</article>
+{% endfor %}
+</section>
+{% endblock %}

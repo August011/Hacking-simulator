@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-card card reveal">
+    <h2>Create Account</h2>
+    <form method="post" class="answer-form">
+        <label>Username (unique)</label>
+        <input type="text" name="username" required>
+        <label>Nickname (can match others)</label>
+        <input type="text" name="nickname" required>
+        <label>Password (10+ chars, upper/lower/number/symbol)</label>
+        <input type="password" name="password" required>
+        <button class="btn primary" type="submit">Register</button>
+    </form>
+    <p class="meta">Already have account? <a href="{{ url_for('login') }}">Login</a></p>
+</section>
+{% endblock %}

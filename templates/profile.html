@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card reveal">
+    <h2>Profile & Account Settings</h2>
+    <p class="subtitle">Username is unique. Nickname can be shared by different users.</p>
+</section>
+
+<section class="card reveal">
+    <h3>Profile</h3>
+    <form method="post" class="answer-form">
+        <input type="hidden" name="action" value="profile">
+        <label>Username (unique)</label>
+        <input type="text" name="username" value="{{ user.username }}" required>
+        <label>Nickname</label>
+        <input type="text" name="nickname" value="{{ user.nickname }}" required>
+        <button class="btn primary" type="submit">Save Profile</button>
+    </form>
+</section>
+
+<section class="card reveal">
+    <h3>Password</h3>
+    <form method="post" class="answer-form">
+        <input type="hidden" name="action" value="password">
+        <label>Current Password</label>
+        <input type="password" name="current_password" required>
+        <label>New Password (10+ chars, upper/lower/number/symbol)</label>
+        <input type="password" name="new_password" required>
+        <button class="btn primary" type="submit">Change Password</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="reveal">
+    <h2>Tournaments</h2>
+    <p class="subtitle">Compete for the fastest completion time. Lower seconds wins.</p>
+</section>
+
+{% for board in boards %}
+<section class="card reveal">
+    <h3>{{ board.t['title'] }}</h3>
+    <p class="meta">Scope: {% if board.t['mission_id'] %}Mission {{ board.t['mission_id'] }}{% elif board.t['mission_type'] %}{{ mission_type_label(board.t['mission_type']) }}{% else %}All{% endif %}</p>
+    <p class="meta">Ends: {{ board.t['end_at'] }}</p>
+    <div class="leaderboard">
+        <div class="leader-row header"><span>#</span><span>Player</span><span>Rep</span><span>Money</span><span>Best Time</span></div>
+        {% for e in board.entries %}
+        <div class="leader-row"><span>{{ loop.index }}</span><span>{{ e['nickname'] }} (@{{ e['username'] }})</span><span>-</span><span>-</span><span>{{ e['best_seconds'] }}s</span></div>
+        {% else %}
+        <p class="meta">No completions yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% else %}
+<section class="card reveal"><p class="meta">No active tournaments right now.</p></section>
+{% endfor %}
+{% endblock %}

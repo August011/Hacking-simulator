@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="reveal">
+    <h2>Admin Dashboard</h2>
+    <p class="subtitle">Monitor users, progress, and activity with search/filter controls.</p>
+    <div class="hero-actions">
+        <a class="btn primary" href="{{ url_for('admin_missions') }}">Create/Update Missions</a>
+        <a class="btn primary" href="{{ url_for('admin_tournaments') }}">Create Tournament</a>
+    </div>
+</section>
+
+<section class="card reveal">
+    <h3>Filters</h3>
+    <form method="get" class="answer-form">
+        <label>User / Nickname</label>
+        <input type="text" name="q_user" value="{{ q_user }}">
+        <label>IP contains</label>
+        <input type="text" name="q_ip" value="{{ q_ip }}">
+        <label>Device (desktop/mobile/tablet)</label>
+        <input type="text" name="q_device" value="{{ q_device }}">
+        <button class="btn primary" type="submit">Apply Filters</button>
+    </form>
+</section>
+
+<section class="card reveal">
+    <h3>User Progress</h3>
+    <div class="leaderboard">
+        <div class="leader-row header"><span>#</span><span>User</span><span>Rep</span><span>Money</span><span>Missions</span></div>
+        {% for u in users %}
+        <div class="leader-row">
+            <span>{{ loop.index }}</span>
+            <span>{{ u['nickname'] }} (@{{ u['username'] }}) L{{ u['level'] }} XP {{ u['xp'] }}</span>
+            <span>{{ u['reputation'] }}</span>
+            <span>${{ u['money'] }}</span>
+            <span>{{ u['mission_count'] }} main / {{ u['side_count'] }} side</span>
+        </div>
+        {% else %}
+        <p class="meta">No users matched your filter.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="card reveal">
+    <h3>Recent Activity</h3>
+    {% for a in activity %}
+    <div class="dep-row">
+        <div><strong>{{ a['username'] }}</strong> | {{ a['seen_at'] }}</div>
+        <div class="meta">IP: {{ a['ip_address'] or 'unknown' }} | Device: {{ a['device_hint'] }}</div>
+        <div class="meta">UA: {{ a['user_agent'] }}</div>
+    </div>
+    {% else %}
+    <p class="meta">No activity matched your filter.</p>
+    {% endfor %}
+</section>
+{% endblock %}

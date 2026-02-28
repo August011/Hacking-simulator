@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="reveal"><h2>Crew Recruitment</h2><p class="subtitle">Hire specialists to pass advanced mission requirements.</p></section>
+<section class="card-grid reveal">
+{% for crew_id, member in crew_store.items() %}
+<article class="card {% if crew_id in hired_crew %}done{% endif %}">
+    <h3>{{ member.name }}</h3>
+    <p>{{ member.description }}</p>
+    <p class="meta">Role: {{ member.role }} | Cost: ${{ member.cost }}</p>
+    {% if crew_id in hired_crew %}<p class="success-text">Hired</p>
+    {% else %}<form method="post" action="{{ url_for('hire', crew_id=crew_id) }}"><button class="btn primary" type="submit">Hire</button></form>{% endif %}
+</article>
+{% endfor %}
+</section>
+{% endblock %}

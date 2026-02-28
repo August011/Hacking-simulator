@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card reveal">
+    <h2>Global Leaderboard</h2>
+    <div class="leaderboard">
+        <div class="leader-row header"><span>#</span><span>User</span><span>Rep</span><span>Money</span><span>Earned</span></div>
+        {% for row in rows %}
+        <div class="leader-row"><span>{{ loop.index }}</span><span>{{ row['nickname'] }} (@{{ row['username'] }})</span><span>{{ row['reputation'] }}</span><span>${{ row['money'] }}</span><span>${{ row['total_earned'] }}</span></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero reveal">
+    <p class="eyebrow">Main Objective</p>
+    <h1>Build the most feared underground ops club through strategy, economy, and mission mastery.</h1>
+    <p class="subtitle">Your save is now persistent. Progress carries between sessions.</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('missions') }}" class="btn primary">Run Missions</a>
+        <a href="{{ url_for('side_missions') }}" class="btn ghost">Run Side Missions</a>
+        <a href="{{ url_for('contracts') }}" class="btn ghost">Daily Contract</a>
+        <a href="{{ url_for('terminal') }}" class="btn ghost">Open Terminal</a>
+    </div>
+</section>
+
+<section class="card-grid reveal">
+    <article class="card">
+        <h3>Rank</h3>
+        <p class="metric" data-stat="rank">{{ rank }}</p>
+        <p class="meta">Reputation: <span data-stat="reputation">{{ user.reputation }}</span></p>
+    </article>
+    <article class="card">
+        <h3>HQ Level</h3>
+        <p class="metric">{{ hq_level }}</p>
+        <p class="meta">Tool + Crew + Reputation scaling</p>
+    </article>
+    <article class="card">
+        <h3>Level / XP</h3>
+        <p class="metric"><span data-stat="level">{{ level }}</span></p>
+        <p class="meta">XP: {{ xp }}/{{ xp_needed }}</p>
+    </article>
+    <article class="card">
+        <h3>Multiplier</h3>
+        <p class="metric">x{{ '%.2f'|format(multiplier) }}</p>
+        <p class="meta">Applied to mission rewards</p>
+    </article>
+    <article class="card">
+        <h3>Progress</h3>
+        <p class="metric"><span data-stat="completed">{{ completed|length }}</span>/{{ missions|length }}</p>
+        <div class="progress-track"><div class="progress-fill" data-progress-fill style="width: {{ completion }}%"></div></div>
+    </article>
+</section>
+
+<section class="card reveal">
+    <h2>Mission Types</h2>
+    <p class="meta">Website Hack: {{ type_counts.get('website_hack', 0) }} | Personal Device Hack: {{ type_counts.get('personal_device_hack', 0) }} | Server Hack: {{ type_counts.get('server_hack', 0) }} | Company/Big Hack: {{ type_counts.get('company_big_hack', 0) }}</p>
+</section>
+
+<section class="card reveal">
+    <h2>Today's Contract</h2>
+    <p class="subtitle"><strong>{{ daily_contract.contract.title }}</strong>: {{ daily_contract.contract.objective }}</p>
+    <p class="meta">Progress: {{ daily_contract.progress }}/{{ daily_contract.contract.target }} | Base reward: ${{ daily_contract.contract.reward }}</p>
+    <a class="btn ghost" href="{{ url_for('contracts') }}">View Contract Board</a>
+</section>
+
+<section class="card reveal">
+    <h2>Control</h2>
+    <form method="post" action="{{ url_for('reset') }}"><button type="submit" class="btn ghost">Reset Campaign</button></form>
+</section>
+{% endblock %}

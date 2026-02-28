@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="reveal">
+    <h2>Admin Tournament Control</h2>
+    <p class="subtitle">Create speed competitions by mission type or specific mission.</p>
+</section>
+
+<section class="card reveal">
+    <form method="post" class="answer-form">
+        <label>Title</label>
+        <input type="text" name="title" required>
+
+        <label>Mission Type (optional)</label>
+        <input type="text" name="mission_type" placeholder="website_hack / personal_device_hack / server_hack / company_big_hack">
+
+        <label>Mission ID (optional, overrides type scope)</label>
+        <input type="text" name="mission_id" placeholder="m10-legacy-fusion-op">
+
+        <label>Duration in Hours (1-168)</label>
+        <input type="text" name="end_hours" value="24" required>
+
+        <button class="btn primary" type="submit">Create Tournament</button>
+    </form>
+</section>
+
+<section class="card reveal">
+    <h3>Recent Tournaments</h3>
+    {% for r in rows %}
+    <p class="meta">#{{ r['id'] }} | {{ r['title'] }} | Type: {{ r['mission_type'] or 'any' }} | Mission: {{ r['mission_id'] or 'any' }} | Active: {{ r['is_active'] }} | Ends: {{ r['end_at'] }}</p>
+    {% else %}
+    <p class="meta">No tournaments created yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

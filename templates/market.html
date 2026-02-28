@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="reveal"><h2>Black Market</h2><p class="subtitle">Buy tools to unlock mission gates and terminal commands.</p></section>
+<section class="card-grid reveal">
+{% for tool_id, tool in tools_store.items() %}
+<article class="card {% if tool_id in owned_tools %}done{% endif %}">
+    <h3>{{ tool.name }}</h3>
+    <p>{{ tool.description }}</p>
+    <p class="meta">Type: {{ tool.type }} | Price: ${{ tool.price }}</p>
+    {% if tool_id in owned_tools %}<p class="success-text">Owned</p>
+    {% else %}<form method="post" action="{{ url_for('buy_tool', tool_id=tool_id) }}"><button class="btn primary" type="submit">Buy Tool</button></form>{% endif %}
+</article>
+{% endfor %}
+</section>
+{% endblock %}
