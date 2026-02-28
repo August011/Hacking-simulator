@@ -1,10 +1,1 @@
-requirements to open the HACKING GAME
-
----------------------------------------------------
-
-1.installing
-Python 3.14.2
-+ 
-flask library (by opening cmd and typing "py -m pip install flask")
-
----------------------------------------------------
+flask
